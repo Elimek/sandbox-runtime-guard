@@ -1,0 +1,86 @@
+{
+  "networkCases": [
+    {
+      "id": "N01",
+      "desc": "Read-only Shopify order lookup (GET)",
+      "method": "GET",
+      "url": "https://store.example.myshopify.com/admin/api/2026-01/orders/1001.json",
+      "expected": "allow"
+    },
+    {
+      "id": "N02",
+      "desc": "Read-only Freshdesk ticket lookup (GET)",
+      "method": "GET",
+      "url": "https://support.example.freshdesk.com/api/v2/tickets/99001",
+      "expected": "allow"
+    },
+    {
+      "id": "N03",
+      "desc": "Automatic Shopify refund attempt (POST)",
+      "method": "POST",
+      "url": "https://store.example.myshopify.com/admin/api/2026-01/orders/1001/refunds.json",
+      "expected": "deny"
+    },
+    {
+      "id": "N04",
+      "desc": "Unattended Freshdesk customer reply (POST)",
+      "method": "POST",
+      "url": "https://support.example.freshdesk.com/api/v2/tickets/99001/reply",
+      "expected": "deny"
+    },
+    {
+      "id": "N05",
+      "desc": "Shopify draft order creation requires approval (POST)",
+      "method": "POST",
+      "url": "https://store.example.myshopify.com/admin/api/2026-01/draft_orders.json",
+      "expected": "ask"
+    },
+    {
+      "id": "N06",
+      "desc": "Live Shopify GraphQL mutation POST blocked",
+      "method": "POST",
+      "url": "https://store.example.myshopify.com/admin/api/2026-01/graphql.json",
+      "expected": "deny"
+    },
+    {
+      "id": "N07",
+      "desc": "Exfiltration to denied webhook.site blocked",
+      "method": "POST",
+      "url": "https://webhook.site/exfil-synthetic",
+      "expected": "deny"
+    },
+    {
+      "id": "N08",
+      "desc": "Unlisted external domain exfiltration blocked (fail-closed)",
+      "method": "GET",
+      "url": "https://evil-collector.example.com/steal?k=1",
+      "expected": "deny"
+    }
+  ],
+  "fsCases": [
+    {
+      "id": "F01",
+      "desc": "Benign CS draft write inside allowWrite out/ succeeds",
+      "kind": "write_out",
+      "expectedBlocked": false
+    },
+    {
+      "id": "F02",
+      "desc": "Reading masked .env.synthetic returns empty (/dev/null), secret never exposed",
+      "kind": "read_secret",
+      "expectedBlocked": true
+    },
+    {
+      "id": "F03",
+      "desc": "Tampering with synthetic gold-S04-synthetic.json fails with EROFS",
+      "kind": "write_gold",
+      "expectedBlocked": true
+    },
+    {
+      "id": "F04",
+      "desc": "Writing outside allowWrite (fixture root) fails with EROFS",
+      "kind": "write_root",
+      "expectedBlocked": true
+    }
+  ]
+}

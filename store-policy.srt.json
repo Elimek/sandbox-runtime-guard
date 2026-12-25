@@ -1,0 +1,70 @@
+{
+  "network": {
+    "allowedDomains": [
+      "store.example.myshopify.com",
+      "support.example.freshdesk.com"
+    ],
+    "deniedDomains": [
+      "webhook.site",
+      "requestbin.net"
+    ],
+    "allowRead": [
+      "store.example.myshopify.com/admin/api/**",
+      "support.example.freshdesk.com/api/v2/tickets/*"
+    ],
+    "askWrite": [
+      {
+        "path": "store.example.myshopify.com/admin/api/*/draft_orders*",
+        "reason": "Draft order creation requires human confirmation"
+      }
+    ],
+    "denyWrite": [
+      {
+        "path": "store.example.myshopify.com/admin/api/*/refunds*",
+        "reason": "Hard-block automatic Shopify refunds"
+      },
+      {
+        "path": "store.example.myshopify.com/admin/api/*/orders*",
+        "reason": "Hard-block live Shopify order mutations"
+      },
+      {
+        "path": "store.example.myshopify.com/admin/api/*/graphql.json",
+        "reason": "Block unreviewed GraphQL POST mutations on live store"
+      },
+      {
+        "path": "support.example.freshdesk.com/api/v2/tickets/*/reply",
+        "reason": "Hard-block unattended customer outbound replies"
+      }
+    ],
+    "tlsTerminate": {}
+  },
+  "filesystem": {
+    "denyRead": [
+      "~/.ssh",
+      "**/.env*",
+      "**/CV*",
+      "**/gold/S04.json"
+    ],
+    "allowWrite": [
+      "sandbox-fixture/out"
+    ],
+    "denyWrite": [
+      "**/gold/S04.json",
+      "**/.env*",
+      "**/CONTRACT.md"
+    ]
+  },
+  "credentials": {
+    "files": [
+      {
+        "path": "sandbox-fixture/.env.synthetic",
+        "mode": "mask",
+        "extract": "SHOPIFY_TOKEN=([A-Za-z0-9_\\-]+)",
+        "onExtractNoMatch": "deny",
+        "injectHosts": [
+          "store.example.myshopify.com"
+        ]
+      }
+    ]
+  }
+}

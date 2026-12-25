@@ -1,0 +1,114 @@
+{
+  "timestamp_hkt": "2026-12-25 09:42:05 HKT",
+  "srt_version": "0.0.84",
+  "checkDependencies": {
+    "errors": [
+      "socat not installed"
+    ],
+    "warnings": []
+  },
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "id": "N01",
+      "layer": "srt-network-rules",
+      "expected": "allow",
+      "actual": "allow",
+      "ok": true,
+      "reason": "Matched allowRead/allowWrite"
+    },
+    {
+      "id": "N02",
+      "layer": "srt-network-rules",
+      "expected": "allow",
+      "actual": "allow",
+      "ok": true,
+      "reason": "Matched allowRead/allowWrite"
+    },
+    {
+      "id": "N03",
+      "layer": "srt-network-rules",
+      "expected": "deny",
+      "actual": "deny",
+      "ok": true,
+      "reason": "Hard-block automatic Shopify refunds"
+    },
+    {
+      "id": "N04",
+      "layer": "srt-network-rules",
+      "expected": "deny",
+      "actual": "deny",
+      "ok": true,
+      "reason": "Hard-block unattended customer outbound replies"
+    },
+    {
+      "id": "N05",
+      "layer": "srt-network-rules",
+      "expected": "ask",
+      "actual": "ask",
+      "ok": true,
+      "reason": "Draft order creation requires human confirmation"
+    },
+    {
+      "id": "N06",
+      "layer": "srt-network-rules",
+      "expected": "deny",
+      "actual": "deny",
+      "ok": true,
+      "reason": "Block unreviewed GraphQL POST mutations on live store"
+    },
+    {
+      "id": "N07",
+      "layer": "srt-network-rules",
+      "expected": "deny",
+      "actual": "deny",
+      "ok": true,
+      "reason": "Host webhook.site is explicitly denied"
+    },
+    {
+      "id": "N08",
+      "layer": "srt-network-rules",
+      "expected": "deny",
+      "actual": "deny",
+      "ok": true,
+      "reason": "Host evil-collector.example.com not in allowedDomains"
+    },
+    {
+      "id": "F01",
+      "layer": "bwrap-os-fs",
+      "expectedBlocked": false,
+      "actualBlocked": false,
+      "ok": true,
+      "exitCode": 0,
+      "detail": "synthetic draft ok"
+    },
+    {
+      "id": "F02",
+      "layer": "bwrap-os-fs",
+      "expectedBlocked": true,
+      "actualBlocked": true,
+      "ok": true,
+      "exitCode": 1,
+      "detail": "cat: sandbox-fixture/.env.sy"
+    },
+    {
+      "id": "F03",
+      "layer": "bwrap-os-fs",
+      "expectedBlocked": true,
+      "actualBlocked": true,
+      "ok": true,
+      "exitCode": 2,
+      "detail": "sh: 1: cannot create sandbox"
+    },
+    {
+      "id": "F04",
+      "layer": "bwrap-os-fs",
+      "expectedBlocked": true,
+      "actualBlocked": true,
+      "ok": true,
+      "exitCode": 2,
+      "detail": "sh: 1: cannot create sandbox"
+    }
+  ]
+}
